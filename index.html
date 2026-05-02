@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>El Impostor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- BACKGROUND TEXTURE -->
+<div class="bg-lines" aria-hidden="true">
+  <div></div><div></div><div></div><div></div><div></div>
+</div>
+
+<!-- SCREEN 0: LANGUAGE SELECTION -->
+<div class="screen active" id="screen-lang">
+  <div class="lang-illu">
+    <svg viewBox="0 0 240 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="72,178 168,178 196,200 44,200" fill="#BA3D03" opacity="0.55"/>
+      <rect x="97" y="72" width="46" height="106" rx="2" fill="#E48523" opacity="0.88"/>
+      <rect x="93" y="68" width="4" height="112" fill="#BA3D03" opacity="0.6"/>
+      <rect x="143" y="68" width="4" height="112" fill="#BA3D03" opacity="0.6"/>
+      <rect x="93" y="68" width="54" height="4" fill="#BA3D03" opacity="0.6"/>
+      <ellipse cx="120" cy="94" rx="7" ry="7" fill="#2a0c02"/>
+      <rect x="113" y="84" width="14" height="4" rx="1" fill="#2a0c02"/>
+      <rect x="116" y="77" width="8" height="8" rx="1" fill="#2a0c02"/>
+      <rect x="114" y="101" width="12" height="22" fill="#2a0c02"/>
+      <rect x="105" y="103" width="10" height="4" rx="2" fill="#2a0c02"/>
+      <rect x="125" y="103" width="10" height="4" rx="2" fill="#2a0c02"/>
+      <rect x="114" y="123" width="5" height="18" rx="2" fill="#2a0c02"/>
+      <rect x="121" y="123" width="5" height="18" rx="2" fill="#2a0c02"/>
+      <polygon points="104,178 136,178 150,200 90,200" fill="#2a0c02" opacity="0.4"/>
+      <circle cx="55" cy="130" r="2" fill="#E48523" opacity="0.3"/>
+      <circle cx="185" cy="100" r="2" fill="#E48523" opacity="0.25"/>
+      <circle cx="50" cy="160" r="1.2" fill="#E48523" opacity="0.25"/>
+      <circle cx="190" cy="155" r="1.2" fill="#E48523" opacity="0.2"/>
+      <line x1="56" y1="108" x2="56" y2="118" stroke="#E48523" stroke-width="1.5" opacity="0.3"/>
+      <line x1="51" y1="113" x2="61" y2="113" stroke="#E48523" stroke-width="1.5" opacity="0.3"/>
+    </svg>
+  </div>
+  <div class="lang-title">
+    <div class="logo-el">EL</div>
+    <div class="logo-impostor">IMPOSTOR</div>
+    <div class="logo-bar"></div>
+    <div class="logo-sub">elige tu idioma · choose your language</div>
+  </div>
+  <div class="lang-buttons">
+    <button class="lang-btn" onclick="selectLanguage('es')">
+      <div class="lang-btn-text">
+        <div class="lang-btn-label">Español</div>
+        <div class="lang-btn-sub">Continuar en español</div>
+      </div>
+      <span class="lang-btn-arrow">›</span>
+    </button>
+    <button class="lang-btn" onclick="selectLanguage('en')">
+      <div class="lang-btn-text">
+        <div class="lang-btn-label">English</div>
+        <div class="lang-btn-sub">Continue in English</div>
+      </div>
+      <span class="lang-btn-arrow">›</span>
+    </button>
+  </div>
+</div>
+
+<!-- SCREEN 1: HOME -->
+<div class="screen" id="screen-home">
+  <div class="home-title">
+    <div class="logo-el">EL</div>
+    <div class="logo-impostor">IMPOSTOR</div>
+    <div class="logo-bar"></div>
+  </div>
+  <div class="card" style="text-align:center;">
+    <p class="home-desc" id="home-desc"></p>
+  </div>
+  <button class="btn btn-primary" id="btn-new-game" onclick="showScreen('screen-players')"></button>
+</div>
+
+<!-- SCREEN 2: PLAYER EDITOR -->
+<div class="screen" id="screen-players">
+  <div class="screen-title" id="title-players"></div>
+  <div class="player-edit-list" id="player-edit-list">
+    <div class="empty-state" id="empty-state"></div>
+  </div>
+  <div class="player-count-label" id="player-count-label"></div>
+  <div class="add-player-row">
+    <input class="add-player-input" id="add-input" type="text" maxlength="20"
+      onkeydown="if(event.key==='Enter') addPlayer()">
+    <button class="btn-add" onclick="addPlayer()">+</button>
+  </div>
+  <div class="error-msg" id="error-msg"></div>
+  <button class="btn btn-primary" id="btn-play" onclick="validateAndStart()"></button>
+  <button class="btn btn-ghost" id="btn-back-home" onclick="showScreen('screen-home')"></button>
+</div>
+
+<!-- SCREEN 3: TURN REVEAL -->
+<div class="screen" id="screen-reveal">
+  <div class="reveal-header">
+    <span class="step-count" id="step-label"></span>
+  </div>
+  <div class="progress-bar">
+    <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+  </div>
+  <div class="reveal-wrap" id="reveal-wrap"></div>
+  <div class="player-list" id="player-list"></div>
+</div>
+
+<!-- SCREEN 4: GAME ACTIVE -->
+<div class="screen" id="screen-game">
+  <div class="home-title">
+    <div class="logo-el" id="game-heading"></div>
+    <div class="logo-bar"></div>
+  </div>
+  <div class="card" style="text-align:center;">
+    <p class="home-desc" id="game-desc"></p>
+  </div>
+  <button class="btn btn-primary" id="btn-reveal-impostor" onclick="showResults()"></button>
+  <button class="btn btn-ghost" id="btn-back-from-game" onclick="showScreen('screen-home')"></button>
+</div>
+
+<!-- SCREEN 5: RESULTS -->
+<div class="screen" id="screen-results">
+  <div class="result-label" id="result-label-word"></div>
+  <div class="result-word" id="result-word"></div>
+  <div class="impostor-reveal">
+    <div class="impostor-reveal-label" id="result-label-impostor"></div>
+    <div class="impostor-reveal-name" id="result-impostor"></div>
+    <div class="result-hint" id="result-hint"></div>
+  </div>
+  <button class="btn btn-primary" id="btn-another-round" onclick="startGame()"></button>
+  <button class="btn btn-ghost" id="btn-edit-players" onclick="showScreen('screen-players')"></button>
+  <button class="btn btn-ghost" id="btn-home-from-results" onclick="showScreen('screen-home')"></button>
+</div>
+
+<!-- COVER OVERLAY (between players) -->
+<div class="cover-overlay" id="cover-overlay" style="display:none;">
+  <div class="cover-message" id="cover-message"></div>
+  <div class="cover-next-name" id="cover-next-name"></div>
+  <div class="divider"></div>
+  <div class="cover-sub" id="cover-sub"></div>
+  <button class="btn btn-primary" style="max-width:360px; margin-top:8px;"
+    id="btn-cover-ready" onclick="hideCover()"></button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
