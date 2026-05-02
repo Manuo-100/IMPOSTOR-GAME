@@ -498,8 +498,9 @@ body::after {
 
 .tap-hint {
   font-family: 'DM Sans', sans-serif;
-  font-size: 11px;
-  color: var(--text-dim);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--bg-deep);
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
